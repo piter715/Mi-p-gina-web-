@@ -1,0 +1,525 @@
+--- START OF FILE index.html ---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumple Wow - Invitaciones Únicas para Eventos Inolvidables</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #fdf0e6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- ENCABEZADO Y NAVEGACIÓN --- */
+        header {
+            background-color: #fff;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Permite que los elementos se ajusten en pantallas pequeñas */
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff6f61;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap; /* Permite que el menú se ajuste */
+        }
+
+        nav ul li {
+            margin-left: 20px; /* Reducido para mejor ajuste */
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff6f61;
+        }
+
+        /* --- SECCIÓN DE INICIO (HERO) --- */
+        .hero {
+            background: url('https://images.pexels.com/photos/1034662/pexels-photo-1034662.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin: 20px 0;
+        }
+
+        .cta-button {
+            background-color: #ff6f61;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #e65a50;
+            transform: translateY(-3px);
+        }
+
+        /* --- SECCIONES --- */
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 60px;
+            color: #333;
+        }
+
+        /* --- SERVICIOS --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .service-card h3 {
+            color: #ff6f61;
+            font-size: 1.8em;
+            margin-top: 0;
+        }
+
+        /* --- PORTAFOLIO --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .portfolio-item img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* --- SECCIÓN ABRIR INVITACIÓN WEB --- */
+        .web-invitation-links {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .web-invitation-links .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .web-invitation-links .link-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .web-invitation-links .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .web-invitation-links .link-card h3 {
+            color: #ff6f61;
+            margin-bottom: 15px;
+        }
+
+        .web-invitation-links .link-card .cta-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 1em;
+        }
+
+        /* --- SOBRE NOSOTROS --- */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap; /* Para que se apile en móviles */
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            max-width: 500px;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* --- PRECIOS --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .pricing-card h3 {
+            color: #ff6f61;
+        }
+        
+        .pricing-card .price {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .pricing-card ul li {
+            margin: 10px 0;
+        }
+
+        /* --- CONTACTO --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .contact-info p {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .contact-info a {
+            color: #ff6f61;
+            text-decoration: none;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Asegura que el padding no afecte el ancho total */
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff6f61;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .contact-form button:hover {
+            background-color: #e65a50;
+        }
+        
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        footer a {
+            color: #ff6f61;
+            text-decoration: none;
+        }
+
+        /* --- Media Queries para Responsividad --- */
+        @media (max-width: 768px) {
+            .logo {
+                width: 100%;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+            nav ul {
+                width: 100%;
+                justify-content: center;
+            }
+            nav ul li {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <nav class="container">
+            <div class="logo">Cumple Wow</div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#portafolio">Portafolio</a></li>
+                <li><a href="#invitaciones-web">Invitaciones Web</a></li> <!-- Nuevo enlace -->
+                <li><a href="#precios">Precios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="https://wa.me/qr/G5S5Z73CRH6LA1" target="_blank"><b>WhatsApp</b></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección de Inicio -->
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h1>Invitaciones que Despiertan Emociones</h1>
+                <p>Creamos diseños únicos para que tu evento sea inolvidable desde el primer momento.</p>
+                <a href="#contacto" class="cta-button">Solicita una Cotización</a>
+            </div>
+        </section>
+
+        <!-- Sección de Servicios -->
+        <section id="servicios" class="container">
+            <h2>Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Invitaciones Estáticas</h3>
+                    <p>Diseños elegantes y listos para imprimir o enviar digitalmente. Perfectos para cualquier ocasión, con un toque clásico y sofisticado.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Invitaciones Interactivas</h3>
+                    <p>Sorprende a tus invitados con invitaciones en formato PDF interactivo, con botones, enlaces a mapas y confirmación de asistencia.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Invitaciones Web</h3>
+                    <p>Una página web exclusiva para tu evento. Incluye galería de fotos, cuenta regresiva, mapa, y mucho más. La experiencia más completa.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Portafolio -->
+        <section id="portafolio" class="container">
+            <h2>Nuestro Trabajo</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://i.ibb.co/qMPxk2Cg/Resize-2025-08-25-12-36-50-713.jpg" alt="Invitación de Boda">
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://i.ibb.co/7JRbfdh0/Resize-2025-08-25-12-36-50-975.jpg" alt="Invitación de Cumpleaños">
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://i.ibb.co/mF2c7Dch/Resize-2025-08-25-12-36-51-184.jpg" alt="Invitación de Baby Shower">
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://i.ibb.co/YFBh3Ng1/Resize-2025-08-25-12-36-51-409.jpg" alt="Invitación de Evento Corporativo">
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://i.ibb.co/cfQVJJ8/Resize-2025-08-25-12-36-51-691.jpg" alt="Invitación de XV Años">
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://i.ibb.co/Zp2WdhsG/Resize-2025-08-25-12-36-52-057.jpg" alt="Invitación de Bautizo">
+                </div>
+            </div>
+        </section>
+
+        <!-- Nueva Sección de Invitaciones Web de Muestra -->
+        <section id="invitaciones-web" class="container">
+            <h2>Explora Nuestras Invitaciones Web de Muestra</h2>
+            <p class="web-invitation-links" style="margin-bottom: 40px;">Descubre la experiencia interactiva que tus invitados pueden tener. Haz clic para ver ejemplos reales:</p>
+            <div class="web-invitation-links">
+                <div class="link-grid">
+                    <div class="link-card">
+                        <h3>Invitación de Cumpleaños</h3>
+                        <p>Un diseño vibrante y divertido para celebrar un cumpleaños especial.</p>
+                        <a href="https://mi-cumplea-os-dora.vercel.app/" target="_blank" class="cta-button">Abrir Invitación</a>
+                    </div>
+                    <div class="link-card">
+                        <h3>Invitación de XV Años</h3>
+                        <p>Elegancia y encanto para una celebración memorable de quince años.</p>
+                        <a href="https://mis-15-primaveras-xprd.vercel.app/" target="_blank" class="cta-button">Abrir Invitación</a>
+                    </div>
+                    <div class="link-card">
+                        <h3>Invitación de Boda</h3>
+                        <p>Sofisticación y romanticismo para el día más importante de tu vida.</p>
+                        <a href="https://mi-boda-gamma.vercel.app/" target="_blank" class="cta-button">Abrir Invitación</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Sobre Nosotros -->
+        <section id="nosotros" class="container">
+            <h2>Conoce a Cumple Wow</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>En Cumple Wow, nos apasiona crear diseños que cuenten historias. Creemos que cada evento es único y merece una invitación que refleje su esencia. Nuestro equipo de diseñadores trabaja con dedicación para transformar tus ideas en una realidad visualmente impactante.</p>
+                    <p>Con años de experiencia en el diseño gráfico y las últimas tendencias digitales, ofrecemos un servicio personalizado y de alta calidad para que la primera impresión de tu celebración sea simplemente... ¡wow!</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://i.ibb.co/B2S5FGqs/assets-task-01k0hfq364ejq9mf5mysed7qn1-1752933713-img-0.jpg" alt="Equipo de Cumple Wow">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de Precios -->
+        <section id="precios" class="container">
+            <h2>Planes y Precios</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Plan Estático</h3>
+                    <p class="price">$30</p>
+                    <ul>
+                        <li>Diseño Personalizado</li>
+                        <li>Formato Digital (PDF/JPG)</li>
+                        <li>Listo para Imprimir</li>
+                        <li>1 Propuesta de Diseño</li>
+                        <li>2 Rondas de Cambios</li>
+                    </ul>
+                    <a href="#contacto" class="cta-button">Elegir Plan</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Plan Interactivo</h3>
+                    <p class="price">$50</p>
+                    <ul>
+                        <li>Diseño Personalizado</li>
+                        <li>PDF Interactivo</li>
+                        <li>Botones y Enlaces</li>
+                        <li>Confirmación de Asistencia</li>
+                        <li>2 Propuestas de Diseño</li>
+                    </ul>
+                    <a href="#contacto" class="cta-button">Elegir Plan</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Plan Web</h3>
+                    <p class="price">$100</p>
+                    <ul>
+                        <li>Página Web Completa</li>
+                        <li>Dominio Personalizado (1 año)</li>
+                        <li>Galería de Fotos y Videos</li>
+                        <li>Cuenta Regresiva y Mapa</li>
+                        <li>Diseño 100% Responsivo</li>
+                    </ul>
+                    <a href="#contacto" class="cta-button">Elegir Plan</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Sección de Contacto -->
+        <section id="contacto" class="container">
+            <h2>Hagamos tu Evento Inolvidable</h2>
+            <div class="contact-info">
+                <p>Puedes enviarnos un mensaje usando el formulario, o contactarnos directamente:</p>
+                <p>
+                    <strong>Email:</strong> <a href="mailto:pedrobrito693@gmail.com">pedrobrito693@gmail.com</a><br>
+                    <strong>Teléfono:</strong> <a href="tel:7228968645">722 896 8645</a><br>
+                    <strong>WhatsApp:</strong> <a href="https://wa.me/qr/G5S5Z73CRH6LA1" target="_blank">Click para chatear</a>
+                </p>
+            </div>
+            <form class="contact-form" action="https://formspree.io/f/your_form_id" method="POST"> <!-- Reemplaza 'your_form_id' con tu ID de Formspree si deseas recibir los mensajes del formulario en tu correo -->
+                <input type="text" name="nombre" placeholder="Tu Nombre" required>
+                <input type="email" name="email" placeholder="Tu Correo Electrónico" required>
+                <textarea name="mensaje" rows="5" placeholder="Cuéntanos sobre tu evento..." required></textarea>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer>
+        <div class="container">
+            <p><strong>Contacto:</strong> <a href="mailto:pedrobrito693@gmail.com">pedrobrito693@gmail.com</a> | <a href="tel:7228968645">722 896 8645</a></p>
+            <p>&copy; 2025 Cumple Wow. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
